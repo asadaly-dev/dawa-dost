@@ -497,6 +497,7 @@ if prompt:
             err = str(exc)
             if "401" in err or "403" in err or "nauthorized" in err:
                 head = "**API key sahi nahi ya is par permission nahi.** Key dobara check karein."
+                err += f" | Key check: length {len(api_key)}, starts with {api_key[:3]}, ends with {api_key[-2:]}"
             elif "429" in err or "quota" in err.lower() or "rate" in err.lower():
                 head = "**Abhi SenseNova ki limit poori ho gayi hai.** Kuch dair baad dobara koshish karein."
             else:
