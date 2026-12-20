@@ -62,7 +62,7 @@ Everyday patients and families in Pakistan, especially people who are more comfo
 ## Run it locally
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/dawa-dost.git
+git clone https://github.com/asadaly-dev/dawa-dost.git
 cd dawa-dost
 python -m venv .venv
 # Windows: .venv\Scripts\activate     Mac/Linux: source .venv/bin/activate
