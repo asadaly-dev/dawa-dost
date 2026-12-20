@@ -74,13 +74,11 @@ SECTION_KIND = {"💊": "brand", "🎯": "blue", "🕒": "indigo", "⚠": "amber
 
 # ---------- Helpers ----------
 def get_server_key() -> str:
-    """API key: hardcoded (testing) > Streamlit secrets > environment."""
-    key = HARDCODED_API_KEY if HARDCODED_API_KEY != "PASTE_YOUR_KEY_HERE" else ""
-    if not key:
-        try:
-            key = st.secrets.get("SENSENOVA_API_KEY", "")
-        except Exception:
-            key = ""
+    """API key from Streamlit secrets (deployed) or environment variable (local)."""
+    try:
+        key = st.secrets.get("SENSENOVA_API_KEY", "")
+    except Exception:
+        key = ""
     key = key or os.getenv("SENSENOVA_API_KEY", "")
     # remove stray spaces, newlines and (smart) quotes that break the key
     return re.sub(r"[\s\"'\u201c\u201d\u2018\u2019]", "", str(key))
